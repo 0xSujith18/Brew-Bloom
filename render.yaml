@@ -6,5 +6,5 @@ services:
     dockerContext: .
     healthCheckPath: /actuator/health
     envVars:
-      - key: GROQ_API_KEY
+      - key: GEMINI_API_KEY
         sync: false

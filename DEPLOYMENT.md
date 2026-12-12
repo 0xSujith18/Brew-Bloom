@@ -9,7 +9,8 @@ browser does not need cross-origin access.
 
 1. Push this repository to GitHub.
 2. In Render, create a Blueprint from the repository using `render.yaml`.
-   Provide `GROQ_API_KEY` when prompted. Keep it in Render's secret environment
+   Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey)
+   and provide it as `GEMINI_API_KEY`. Keep it in Render's secret environment
    variables; never commit it or put it in Netlify.
 3. Confirm the API's Render URL is
    `https://brew-bloom-kgzk.onrender.com`. If Render assigns another URL,
