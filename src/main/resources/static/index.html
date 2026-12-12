@@ -118,11 +118,21 @@
             display: grid;
             place-items: center;
             position: relative;
+            padding: 0;
+            perspective: 900px;
+            transform-style: preserve-3d;
             border: 1px solid #e2bd8033;
             border-radius: 50%;
             background: radial-gradient(circle, #f2cf8a16 0, #f2cf8a06 48%, transparent 70%);
             box-shadow: 0 0 60px #dfba7d12, inset 0 0 48px #dfba7d0c;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
+
+        .cup-orbit:focus-visible { outline: 3px solid #e1ba7c; outline-offset: 7px; }
 
         .cup-orbit::before,
         .cup-orbit::after {
@@ -132,19 +142,36 @@
             border-radius: 50%;
         }
 
-        .cup-orbit::before { inset: 14px -14px; transform: rotate(-24deg); }
-        .cup-orbit::after { inset: -11px 20px; transform: rotate(34deg); }
+        .cup-orbit::before {
+            --ring-angle: -24deg;
+            inset: 14px -14px;
+            transform: rotateX(70deg) rotateZ(var(--ring-angle));
+            animation: orbit-spin 18s linear infinite;
+        }
+        .cup-orbit::after {
+            --ring-angle: 34deg;
+            inset: -11px 20px;
+            transform: rotateX(70deg) rotateZ(var(--ring-angle));
+            animation: orbit-spin 24s linear infinite reverse;
+        }
+
+        .cup-orbit.is-reacting .coffee-cup {
+            animation: cup-tap-reaction .8s cubic-bezier(.2, .8, .2, 1);
+        }
 
         .coffee-cup {
+            --cup-scale: 1;
             width: 100px;
             height: 73px;
             margin-top: 28px;
             position: relative;
+            transform-style: preserve-3d;
             border: 6px solid #f8edda;
             border-top-width: 9px;
             border-radius: 9px 9px 37px 37px;
             background: linear-gradient(180deg, #bc8653 0%, #75452d 40%, #4b2d21 100%);
             box-shadow: 0 15px 26px #100a07aa, inset 0 8px 0 #e4bd7a;
+            animation: cup-3d-float 5s ease-in-out infinite;
         }
 
         .coffee-cup::before {
@@ -157,6 +184,7 @@
             border: 6px solid #f8edda;
             border-left: 0;
             border-radius: 0 22px 22px 0;
+            transform: translateZ(-8px);
         }
 
         .coffee-cup::after {
@@ -169,6 +197,7 @@
             border-radius: 50%;
             background: #d5b17d;
             box-shadow: 0 0 24px #d5b17d55;
+            transform: translateZ(-12px);
         }
 
         .steam {
@@ -185,6 +214,31 @@
         .steam.one { left: 24px; transform: rotate(8deg); }
         .steam.two { left: 43px; top: -48px; animation-delay: .6s; transform: rotate(-8deg); }
         .steam.three { right: 20px; animation-delay: 1.2s; transform: rotate(10deg); }
+
+        @keyframes cup-3d-float {
+            0%, 100% {
+                transform: perspective(600px) rotateX(-12deg) rotateY(-20deg) translateY(0) scale(var(--cup-scale));
+            }
+            50% {
+                transform: perspective(600px) rotateX(-5deg) rotateY(18deg) translateY(-10px) scale(var(--cup-scale));
+            }
+        }
+
+        @keyframes cup-tap-reaction {
+            0% { transform: perspective(600px) rotateX(-12deg) rotateY(-20deg) translateY(0) scale(var(--cup-scale)); }
+            35% { transform: perspective(600px) rotateX(16deg) rotateY(100deg) translateY(-20px) scale(var(--cup-scale)); }
+            70% { transform: perspective(600px) rotateX(-8deg) rotateY(235deg) translateY(-8px) scale(var(--cup-scale)); }
+            100% { transform: perspective(600px) rotateX(-12deg) rotateY(340deg) translateY(0) scale(var(--cup-scale)); }
+        }
+
+        @keyframes orbit-spin {
+            from {
+                transform: rotateX(70deg) rotateZ(var(--ring-angle));
+            }
+            to {
+                transform: rotateX(70deg) rotateZ(calc(var(--ring-angle) + 360deg));
+            }
+        }
 
         @keyframes drift {
             0%, 100% { opacity: .25; translate: 0 5px; }
@@ -342,15 +396,6 @@
         #ritualProgress { height: 6px; margin-top: 13px; overflow: hidden; border-radius: 20px; background: #eee3d5; }
         #ritualProgressBar { width: 100%; height: 100%; border-radius: 20px; background: linear-gradient(90deg, #b27b48, #6e4028); transition: width 1s linear; }
 
-        #streak {
-            padding: 9px 13px;
-            border: 1px solid #d4b77e55;
-            border-radius: 999px;
-            background: #ffffff09;
-            color: #f5dfb9;
-            font-size: 12px;
-        }
-
         .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
 
         .chip {
@@ -387,14 +432,13 @@
         @media (max-width: 620px) {
             header { padding: 18px 20px; }
             .logo { font-size: 16px; }
-            #streak { padding: 8px 10px; font-size: 11px; }
             .hero { min-height: 290px; padding: 38px 24px 69px; }
             .hero h1 { font-size: clamp(41px, 11vw, 58px); }
             .hero p { max-width: 300px; font-size: 14px; line-height: 1.6; }
             .cup-orbit { width: 110px; height: 110px; flex-basis: 110px; margin-right: 10px; }
             .cup-orbit::before { inset: 7px -8px; }
             .cup-orbit::after { inset: -7px 10px; }
-            .coffee-cup { transform: scale(.68); }
+            .coffee-cup { --cup-scale: .68; }
             .container { margin: -29px 12px 45px; padding: 27px 22px; }
         }
 
@@ -420,22 +464,22 @@
 
 <header>
     <div class="logo"><span class="logo-mark" aria-hidden="true">☕</span> Brew &amp; Bloom</div>
-    <div id="streak">🔥 0-day brew streak</div>
 </header>
 
 <section class="hero">
     <div class="hero-copy">
         <div class="eyebrow">A little everyday alchemy</div>
         <h1>Your mood,<br>in <span>coffee form.</span></h1>
-        <p>Tell us what kind of day it is. We’ll find your kind of magic.</p>
+        <p id="coffeeSlogan" aria-live="polite">A good day starts with a little pour.</p>
     </div>
-    <div class="cup-orbit" aria-hidden="true">
-        <div class="coffee-cup">
+    <button type="button" class="cup-orbit" id="cupOrbit"
+            aria-label="Tap the cup for another coffee slogan" onclick="reactToCoffeeCup()">
+        <div class="coffee-cup" aria-hidden="true">
             <span class="steam one"></span>
             <span class="steam two"></span>
             <span class="steam three"></span>
         </div>
-    </div>
+    </button>
 </section>
 
 <main class="container">
@@ -528,6 +572,24 @@ let latestRecommendation = "";
 let ritualInterval = null;
 let ritualSecondsRemaining = 0;
 let selectedTaste = "balanced";
+const coffeeSlogans = [
+    "A good day starts with a little pour.",
+    "Life happens. Coffee helps.",
+    "Stay grounded. Keep brewing.",
+    "Good things percolate.",
+    "Brew joy into your everyday."
+];
+let sloganIndex = 0;
+
+function reactToCoffeeCup() {
+    sloganIndex = (sloganIndex + 1) % coffeeSlogans.length;
+    document.getElementById("coffeeSlogan").textContent = coffeeSlogans[sloganIndex];
+
+    const cupOrbit = document.getElementById("cupOrbit");
+    cupOrbit.classList.remove("is-reacting");
+    void cupOrbit.offsetWidth;
+    cupOrbit.classList.add("is-reacting");
+}
 
 async function brewCoffee() {
     const mood = document.getElementById("mood").value;
@@ -560,7 +622,6 @@ async function brewCoffee() {
         latestRecommendation = recommendation;
         result.textContent = recommendation;
         actions.style.display = "flex";
-        updateStreak();
 
     } catch (error) {
         result.textContent = "Something went wrong. Please try again.";
@@ -584,7 +645,6 @@ function saveRecommendation() {
         localStorage.setItem("savedCoffeeRecipes", JSON.stringify(saved.slice(0, 5)));
     }
     calculateDose();
-    showStreak();
     showHistory();
 }
 
@@ -619,41 +679,6 @@ function calculateDose() {
     }
     const water = Math.round(grams * 16.7);
     result.textContent = `Water: ${water} ml · Ratio: 1:${(water / grams).toFixed(1)}`;
-}
-
-function updateStreak() {
-    const now = new Date();
-    const today = [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, "0"),
-        String(now.getDate()).padStart(2, "0")
-    ].join("-");
-    const yesterday = new Date(now);
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yesterdayKey = [
-        yesterday.getFullYear(),
-        String(yesterday.getMonth() + 1).padStart(2, "0"),
-        String(yesterday.getDate()).padStart(2, "0")
-    ].join("-");
-
-    const streak = JSON.parse(localStorage.getItem("coffeeStreak") || '{"count":0,"last":""}');
-    let count = streak.count;
-    if (streak.last === today) {
-        count = streak.count;
-    } else if (streak.last === yesterdayKey) {
-        count = streak.count + 1;
-    } else {
-        count = 1;
-    }
-    localStorage.setItem("coffeeStreak", JSON.stringify({ count, last: today }));
-    document.getElementById("streak").textContent =
-        `🔥 ${count}-day brew streak`;
-}
-
-function showStreak() {
-    const streak = JSON.parse(localStorage.getItem("coffeeStreak") || '{"count":0,"last":""}');
-    document.getElementById("streak").textContent =
-        `🔥 ${streak.count}-day brew streak`;
 }
 
 async function shareRecommendation() {
