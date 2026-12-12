@@ -514,7 +514,7 @@
         <button type="button" onclick="shareRecommendation()">🔗 Share</button>
     </div>
     <div id="ritual" aria-live="polite">
-        <div id="ritualTimer">00:00</div>
+        <div id="ritualTimer">01:00</div>
         <div id="ritualStage">Ready when you are.</div>
         <div id="ritualProgress"><div id="ritualProgressBar"></div></div>
     </div>
@@ -526,7 +526,7 @@
 <script>
 let latestRecommendation = "";
 let ritualInterval = null;
-let ritualSeconds = 0;
+let ritualSecondsRemaining = 0;
 let selectedTaste = "balanced";
 
 async function brewCoffee() {
@@ -673,6 +673,7 @@ async function shareRecommendation() {
 function startBrewRitual() {
     stopBrewRitual();
 
+    const durationSeconds = 60;
     const temperature = document.getElementById("temperature").value;
     const resolvedTemperature = temperature === "any"
         ? (Math.random() > 0.5 ? "hot" : "cold")
@@ -693,29 +694,29 @@ function startBrewRitual() {
 
     const ritual = document.getElementById("ritual");
     ritual.style.display = "block";
-    ritualSeconds = 0;
-    document.getElementById("ritualTimer").textContent = "00:00";
+    ritualSecondsRemaining = durationSeconds;
+    document.getElementById("ritualTimer").textContent = "01:00";
     document.getElementById("ritualStage").textContent =
         `${resolvedTemperature === "cold" ? "❄️" : "🔥"} ${resolvedTemperature} brew ritual`;
     document.getElementById("ritualProgressBar").style.width = "100%";
 
     ritualInterval = setInterval(() => {
-        ritualSeconds++;
-        const minutes = Math.floor(ritualSeconds / 60);
-        const seconds = ritualSeconds % 60;
+        ritualSecondsRemaining = Math.max(0, ritualSecondsRemaining - 1);
+        const minutes = Math.floor(ritualSecondsRemaining / 60);
+        const seconds = ritualSecondsRemaining % 60;
         document.getElementById("ritualTimer").textContent =
             `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 
-        const stage = stages.find(([second]) => ritualSeconds <= second);
+        const elapsedSeconds = durationSeconds - ritualSecondsRemaining;
+        const stage = stages.find(([second]) => elapsedSeconds <= second);
         if (stage) {
             document.getElementById("ritualStage").textContent = stage[1];
         }
 
-        const remaining = Math.max(0, 60 - ritualSeconds);
         document.getElementById("ritualProgressBar").style.width =
-            `${(remaining / 60) * 100}%`;
+            `${(ritualSecondsRemaining / durationSeconds) * 100}%`;
 
-        if (ritualSeconds >= 60) {
+        if (ritualSecondsRemaining === 0) {
             stopBrewRitual();
             document.getElementById("ritualStage").textContent =
                 "☕ Ritual complete. Enjoy your Bengaluru brew!";
