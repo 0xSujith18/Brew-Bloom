@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#201610">
+    <meta name="description" content="A little coffee magic, made for your mood. Find your next Bengaluru-inspired brew.">
+    <title>Little Rituals | Your magical coffee companion</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #302016;
+            --muted: #806b5a;
+            --cream: #fffaf1;
+            --paper: #fffdf8;
+            --coffee: #75452d;
+            --gold: #d7ad69;
+            --line: #eadcc8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            color: var(--ink);
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            background:
+                radial-gradient(ellipse at 50% 9%, #62402c 0, transparent 38%),
+                radial-gradient(circle at 14% 30%, #d2a55c14 0 1px, transparent 2px),
+                linear-gradient(155deg, #201610 0%, #302016 47%, #211711 100%);
+            background-size: auto, 30px 30px, auto;
+        }
+
+        header {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 23px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--cream);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-family: Georgia, serif;
+            font-size: 19px;
+            letter-spacing: .2px;
+        }
+
+        .logo-mark {
+            display: grid;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border: 1px solid #d7ad6966;
+            border-radius: 13px;
+            background: #ffffff0b;
+            font-size: 19px;
+        }
+
+        .hero {
+            max-width: 1080px;
+            min-height: 325px;
+            margin: 0 auto;
+            padding: 39px 38px 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-copy { position: relative; z-index: 1; }
+
+        .eyebrow {
+            margin: 0 0 16px;
+            color: #e2bd80;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2.7px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 620px;
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(43px, 6vw, 68px);
+            font-weight: 400;
+            letter-spacing: -2.7px;
+            line-height: 1.03;
+        }
+
+        .hero h1 span { color: #e1ba7c; font-style: italic; }
+        .hero p { margin: 18px 0 0; color: #dfd0bd; font-size: 16px; }
+
+        .hero::before,
+        .hero::after {
+            content: "✦";
+            position: absolute;
+            color: #dfba7d;
+            opacity: .75;
+        }
+
+        .hero::before { top: 70px; right: 14%; font-size: 17px; }
+        .hero::after { right: 5%; bottom: 87px; font-size: 11px; }
+
+        .cup-orbit {
+            width: 230px;
+            height: 210px;
+            flex: 0 0 230px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            border: 1px solid #e2bd8033;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f2cf8a16 0, #f2cf8a06 48%, transparent 70%);
+            box-shadow: 0 0 60px #dfba7d12, inset 0 0 48px #dfba7d0c;
+        }
+
+        .cup-orbit::before,
+        .cup-orbit::after {
+            content: "";
+            position: absolute;
+            border: 1px solid #e2bd8026;
+            border-radius: 50%;
+        }
+
+        .cup-orbit::before { inset: 14px -14px; transform: rotate(-24deg); }
+        .cup-orbit::after { inset: -11px 20px; transform: rotate(34deg); }
+
+        .coffee-cup {
+            width: 100px;
+            height: 73px;
+            margin-top: 28px;
+            position: relative;
+            border: 6px solid #f8edda;
+            border-top-width: 9px;
+            border-radius: 9px 9px 37px 37px;
+            background: linear-gradient(180deg, #bc8653 0%, #75452d 40%, #4b2d21 100%);
+            box-shadow: 0 15px 26px #100a07aa, inset 0 8px 0 #e4bd7a;
+        }
+
+        .coffee-cup::before {
+            content: "";
+            position: absolute;
+            top: 12px;
+            right: -36px;
+            width: 32px;
+            height: 34px;
+            border: 6px solid #f8edda;
+            border-left: 0;
+            border-radius: 0 22px 22px 0;
+        }
+
+        .coffee-cup::after {
+            content: "";
+            position: absolute;
+            left: 17px;
+            bottom: -22px;
+            width: 55px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d5b17d;
+            box-shadow: 0 0 24px #d5b17d55;
+        }
+
+        .steam {
+            width: 12px;
+            height: 38px;
+            position: absolute;
+            top: -42px;
+            border-left: 2px solid #e7c994;
+            border-radius: 50%;
+            opacity: .75;
+            animation: drift 2.8s ease-in-out infinite;
+        }
+
+        .steam.one { left: 24px; transform: rotate(8deg); }
+        .steam.two { left: 43px; top: -48px; animation-delay: .6s; transform: rotate(-8deg); }
+        .steam.three { right: 20px; animation-delay: 1.2s; transform: rotate(10deg); }
+
+        @keyframes drift {
+            0%, 100% { opacity: .25; translate: 0 5px; }
+            50% { opacity: .8; translate: 0 -4px; }
+        }
+
+        .container {
+            max-width: 760px;
+            margin: -34px auto 62px;
+            padding: 38px 42px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid #fff8e9;
+            border-radius: 23px;
+            background:
+                radial-gradient(ellipse at 100% 0, #f0dfc044, transparent 35%),
+                var(--cream);
+            box-shadow: 0 30px 90px #100a0780, 0 2px 9px #f4d8a516;
+        }
+
+        .form-heading {
+            margin-bottom: 26px;
+            padding-bottom: 23px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .form-heading .eyebrow { margin-bottom: 8px; color: #9b7142; }
+        .form-heading h2 {
+            margin: 0;
+            font: 400 26px/1.2 Georgia, "Times New Roman", serif;
+            letter-spacing: -.5px;
+        }
+
+        label {
+            display: block;
+            margin: 22px 0 10px;
+            color: #493426;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        select,
+        .tool-panel input[type="number"] {
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 14px;
+            border: 1px solid #e4d5c0;
+            border-radius: 11px;
+            outline: none;
+            background: #fffefa;
+            color: var(--ink);
+            font: inherit;
+            box-shadow: 0 2px 5px #593a1b08;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        select:focus,
+        .tool-panel input[type="number"]:focus {
+            border-color: #a77a4b;
+            box-shadow: 0 0 0 3px #a77a4b20;
+        }
+
+        button { font: inherit; }
+
+        .brew-button {
+            width: 100%;
+            min-height: 57px;
+            margin-top: 27px;
+            padding: 15px 20px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #8b5a38, #573523 65%, #38251b);
+            color: #fffaf1;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 9px 22px #59351e2c, inset 0 1px #ffffff20;
+            transition: transform .18s, box-shadow .18s, filter .18s;
+        }
+
+        .brew-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.09);
+            box-shadow: 0 13px 27px #59351e38, inset 0 1px #ffffff20;
+        }
+
+        .brew-button:focus-visible,
+        .chip:focus-visible,
+        .result-actions button:focus-visible {
+            outline: 3px solid #c79b61;
+            outline-offset: 3px;
+        }
+
+        .brew-button:disabled { opacity: .7; cursor: wait; transform: none; }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            border: 1px solid #e8d8bf;
+            border-left: 4px solid #a87946;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f4e9d7, #fffdf8 76%);
+            color: #493426;
+            font-size: 15px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            box-shadow: 0 10px 28px #61452d0d;
+            animation: arrive .35s ease-out;
+        }
+
+        @keyframes arrive {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .preferences { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .preferences label { margin-top: 22px; }
+
+        .result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+
+        .result-actions button {
+            width: auto;
+            margin: 0;
+            padding: 10px 13px;
+            border: 1px solid #e6d8c4;
+            border-radius: 9px;
+            background: #fffdf8;
+            color: #503a2a;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
+        }
+
+        .result-actions button:hover { border-color: #c9a77d; background: #f5eadb; }
+        #history { display: none; margin-top: 18px; color: var(--muted); font-size: 13px; }
+
+        #ritual {
+            display: none;
+            margin-top: 18px;
+            padding: 22px;
+            border: 1px solid #e8d8bf;
+            border-radius: 14px;
+            background: #fffdf8;
+            text-align: center;
+        }
+
+        #ritualTimer {
+            color: #593923;
+            font: 42px Georgia, serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #ritualStage { min-height: 44px; padding-top: 7px; color: var(--muted); }
+        #ritualProgress { height: 6px; margin-top: 13px; overflow: hidden; border-radius: 20px; background: #eee3d5; }
+        #ritualProgressBar { width: 100%; height: 100%; border-radius: 20px; background: linear-gradient(90deg, #b27b48, #6e4028); transition: width 1s linear; }
+
+        #streak {
+            padding: 9px 13px;
+            border: 1px solid #d4b77e55;
+            border-radius: 999px;
+            background: #ffffff09;
+            color: #f5dfb9;
+            font-size: 12px;
+        }
+
+        .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+
+        .chip {
+            width: auto;
+            margin: 0;
+            padding: 9px 13px;
+            border: 1px solid #e7dac8;
+            border-radius: 999px;
+            background: #fffefa;
+            color: #614b39;
+            font-size: 12px;
+            cursor: pointer;
+            transition: color .18s, background .18s, border-color .18s, transform .18s;
+        }
+
+        .chip:hover { transform: translateY(-1px); border-color: #c9a77d; }
+        .chip.active { border-color: #70472f; background: #70472f; color: white; }
+
+        .tool-panel {
+            margin-top: 22px;
+            padding: 16px;
+            border: 1px solid #eadcc8;
+            border-radius: 12px;
+            background: #f8f1e7;
+        }
+
+        .tool-panel label { margin: 0 0 9px; font-size: 13px; }
+        .tool-panel input[type="number"] { min-height: 43px; background: #fffdf8; }
+        #doseResult { margin-top: 9px; color: #806b5a; font-size: 12px; font-weight: bold; }
+
+        footer { padding: 0 20px 30px; color: #c5b19a; text-align: center; font-size: 12px; }
+        footer span { color: #e4bf82; }
+
+        @media (max-width: 620px) {
+            header { padding: 18px 20px; }
+            .logo { font-size: 16px; }
+            #streak { padding: 8px 10px; font-size: 11px; }
+            .hero { min-height: 290px; padding: 38px 24px 69px; }
+            .hero h1 { font-size: clamp(41px, 11vw, 58px); }
+            .hero p { max-width: 300px; font-size: 14px; line-height: 1.6; }
+            .cup-orbit { width: 110px; height: 110px; flex-basis: 110px; margin-right: 10px; }
+            .cup-orbit::before { inset: 7px -8px; }
+            .cup-orbit::after { inset: -7px 10px; }
+            .coffee-cup { transform: scale(.68); }
+            .container { margin: -29px 12px 45px; padding: 27px 22px; }
+        }
+
+        @media (max-width: 420px) {
+            .hero { gap: 6px; padding-right: 18px; padding-left: 20px; }
+            .cup-orbit { width: 85px; height: 85px; flex-basis: 85px; margin-right: 4px; }
+            .preferences { grid-template-columns: 1fr; gap: 0; }
+            .result-actions { display: grid; grid-template-columns: 1fr 1fr; }
+            .result-actions button { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><span class="logo-mark" aria-hidden="true">☕</span> Little Rituals</div>
+    <div id="streak">🔥 0-day brew streak</div>
+</header>
+
+<section class="hero">
+    <div class="hero-copy">
+        <div class="eyebrow">A little everyday alchemy</div>
+        <h1>Your mood,<br>in <span>coffee form.</span></h1>
+        <p>Tell us what kind of day it is. We’ll find your kind of magic.</p>
+    </div>
+    <div class="cup-orbit" aria-hidden="true">
+        <div class="coffee-cup">
+            <span class="steam one"></span>
+            <span class="steam two"></span>
+            <span class="steam three"></span>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <div class="form-heading">
+        <div class="eyebrow">Your brew, your rules</div>
+        <h2>Let’s make today taste better.</h2>
+    </div>
+    <label>Pick your little mood spell</label>
+    <div class="chip-row" aria-label="Quick mood presets">
+        <button type="button" class="chip" data-mood="sleepy" aria-pressed="false" onclick="setMood('sleepy')">😴 Slow morning</button>
+        <button type="button" class="chip" data-mood="stressed" aria-pressed="false" onclick="setMood('stressed')">🌿 Exhale, please</button>
+        <button type="button" class="chip" data-mood="focused" aria-pressed="false" onclick="setMood('focused')">🎯 Deep focus</button>
+        <button type="button" class="chip" data-mood="energetic" aria-pressed="false" onclick="setMood('energetic')">⚡ Main character</button>
+    </div>
+
+    <label for="mood">How are you feeling today?</label>
+    <select id="mood">
+        <option value="sleepy">😴 Sleepy</option>
+        <option value="happy">😊 Happy</option>
+        <option value="stressed">😵 Stressed</option>
+        <option value="bored">🥱 Bored</option>
+        <option value="energetic">⚡ Energetic</option>
+        <option value="focused">🧠 Need focus</option>
+    </select>
+
+    <div class="preferences">
+        <div>
+            <label for="temperature">Coffee temperature</label>
+            <select id="temperature">
+                <option value="any">Surprise me!</option>
+                <option value="hot">Hot coffee</option>
+                <option value="cold">Cold coffee</option>
+            </select>
+        </div>
+        <div>
+            <label for="strength">Caffeine strength</label>
+            <select id="strength">
+                <option value="light">Light</option>
+                <option value="medium" selected>Medium</option>
+                <option value="strong">Strong</option>
+            </select>
+        </div>
+    </div>
+
+    <label for="milk">Milk preference</label>
+    <select id="milk">
+        <option value="regular">Regular milk</option>
+        <option value="oat">Oat milk</option>
+        <option value="almond">Almond milk</option>
+        <option value="none">No milk</option>
+    </select>
+
+    <label>Taste profile</label>
+    <div class="chip-row" id="tasteChips" aria-label="Taste profile">
+        <button type="button" class="chip active" data-taste="balanced" onclick="setTaste(this)">Balanced</button>
+        <button type="button" class="chip" data-taste="sweet" onclick="setTaste(this)">Sweet</button>
+        <button type="button" class="chip" data-taste="chocolatey" onclick="setTaste(this)">Chocolatey</button>
+        <button type="button" class="chip" data-taste="bright" onclick="setTaste(this)">Bright & fruity</button>
+    </div>
+
+    <div class="tool-panel">
+        <label for="beans">Smart dose calculator (grams of coffee)</label>
+        <input id="beans" type="number" min="5" max="100" value="18" oninput="calculateDose()">
+        <div id="doseResult">Water: 300 ml · Ratio: 1:16.7</div>
+    </div>
+
+    <button class="brew-button" id="brewButton" onclick="brewCoffee()">
+        ✨ Find my perfect brew
+    </button>
+
+    <div id="result"></div>
+    <div class="result-actions" id="resultActions" style="display:none">
+        <button type="button" onclick="copyRecommendation()">📋 Copy</button>
+        <button type="button" onclick="saveRecommendation()">⭐ Save</button>
+        <button type="button" onclick="startBrewRitual()">⏱️ Brew Ritual</button>
+        <button type="button" onclick="shareRecommendation()">🔗 Share</button>
+    </div>
+    <div id="ritual" aria-live="polite">
+        <div id="ritualTimer">00:00</div>
+        <div id="ritualStage">Ready when you are.</div>
+        <div id="ritualProgress"><div id="ritualProgressBar"></div></div>
+    </div>
+    <div id="history"></div>
+</main>
+
+<footer>Made with <span>☕</span>, a little Bengaluru madness & a pinch of magic.</footer>
+
+<script>
+let latestRecommendation = "";
+let ritualInterval = null;
+let ritualSeconds = 0;
+let selectedTaste = "balanced";
+
+async function brewCoffee() {
+    const mood = document.getElementById("mood").value;
+    const temperature = document.getElementById("temperature").value;
+    const strength = document.getElementById("strength").value;
+    const milk = document.getElementById("milk").value;
+    const button = document.getElementById("brewButton");
+    const result = document.getElementById("result");
+    const actions = document.getElementById("resultActions");
+
+    button.disabled = true;
+    button.textContent = "☕ Brewing your recommendation...";
+    result.style.display = "block";
+    actions.style.display = "none";
+    stopBrewRitual();
+    document.getElementById("ritual").style.display = "none";
+    result.textContent = "Your AI barista is thinking...";
+
+    try {
+        const response = await fetch(
+            `/coffee?mood=${encodeURIComponent(mood)}&temperature=${encodeURIComponent(temperature)}&strength=${encodeURIComponent(strength)}&milk=${encodeURIComponent(milk)}&taste=${encodeURIComponent(selectedTaste)}`
+        );
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
+
+        const recommendation = await response.text();
+        latestRecommendation = recommendation;
+        result.textContent = recommendation;
+        actions.style.display = "flex";
+        updateStreak();
+
+    } catch (error) {
+        result.textContent = "Something went wrong. Please try again.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "☕ Brew My Coffee";
+    }
+}
+
+async function copyRecommendation() {
+    if (!latestRecommendation) return;
+    await navigator.clipboard.writeText(latestRecommendation);
+    document.querySelector('[onclick="copyRecommendation()"]').textContent = "✓ Copied";
+}
+
+function saveRecommendation() {
+    if (!latestRecommendation) return;
+    const saved = JSON.parse(localStorage.getItem("savedCoffeeRecipes") || "[]");
+    if (!saved.includes(latestRecommendation)) {
+        saved.unshift(latestRecommendation);
+        localStorage.setItem("savedCoffeeRecipes", JSON.stringify(saved.slice(0, 5)));
+    }
+    calculateDose();
+    showStreak();
+    showHistory();
+}
+
+function showHistory() {
+    const saved = JSON.parse(localStorage.getItem("savedCoffeeRecipes") || "[]");
+    const history = document.getElementById("history");
+    history.style.display = saved.length ? "block" : "none";
+    history.textContent = saved.length ? `⭐ ${saved.length} recipe${saved.length === 1 ? "" : "s"} saved in this browser` : "";
+}
+
+function setMood(mood) {
+    document.getElementById("mood").value = mood;
+    document.querySelectorAll("[data-mood]").forEach(chip => {
+        const selected = chip.dataset.mood === mood;
+        chip.classList.toggle("active", selected);
+        chip.setAttribute("aria-pressed", String(selected));
+    });
+}
+
+function setTaste(button) {
+    document.querySelectorAll("#tasteChips .chip").forEach(chip => chip.classList.remove("active"));
+    button.classList.add("active");
+    selectedTaste = button.dataset.taste;
+}
+
+function calculateDose() {
+    const grams = Number(document.getElementById("beans").value);
+    const result = document.getElementById("doseResult");
+    if (!Number.isFinite(grams) || grams < 5) {
+        result.textContent = "Enter at least 5 g of coffee.";
+        return;
+    }
+    const water = Math.round(grams * 16.7);
+    result.textContent = `Water: ${water} ml · Ratio: 1:${(water / grams).toFixed(1)}`;
+}
+
+function updateStreak() {
+    const now = new Date();
+    const today = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+    ].join("-");
+    const yesterday = new Date(now);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayKey = [
+        yesterday.getFullYear(),
+        String(yesterday.getMonth() + 1).padStart(2, "0"),
+        String(yesterday.getDate()).padStart(2, "0")
+    ].join("-");
+
+    const streak = JSON.parse(localStorage.getItem("coffeeStreak") || '{"count":0,"last":""}');
+    let count = streak.count;
+    if (streak.last === today) {
+        count = streak.count;
+    } else if (streak.last === yesterdayKey) {
+        count = streak.count + 1;
+    } else {
+        count = 1;
+    }
+    localStorage.setItem("coffeeStreak", JSON.stringify({ count, last: today }));
+    document.getElementById("streak").textContent =
+        `🔥 ${count}-day brew streak`;
+}
+
+function showStreak() {
+    const streak = JSON.parse(localStorage.getItem("coffeeStreak") || '{"count":0,"last":""}');
+    document.getElementById("streak").textContent =
+        `🔥 ${streak.count}-day brew streak`;
+}
+
+async function shareRecommendation() {
+    if (!latestRecommendation) return;
+    const shareData = {
+        title: "My Coffee Barista recommendation",
+        text: latestRecommendation
+    };
+    if (navigator.share) {
+        await navigator.share(shareData);
+    } else {
+        await navigator.clipboard.writeText(latestRecommendation);
+        document.querySelector('[onclick="shareRecommendation()"]').textContent = "✓ Link copied";
+    }
+}
+
+function startBrewRitual() {
+    stopBrewRitual();
+
+    const temperature = document.getElementById("temperature").value;
+    const resolvedTemperature = temperature === "any"
+        ? (Math.random() > 0.5 ? "hot" : "cold")
+        : temperature;
+    const stages = resolvedTemperature === "cold"
+        ? [
+            [15, "Fill the glass with ice and take one deep breath."],
+            [30, "Add the espresso slowly, watching the swirl."],
+            [45, "Pour in milk and stir for a silky finish."],
+            [60, "Top it gently. Your cold coffee is ready!"]
+          ]
+        : [
+            [15, "Warm the cup and breathe in the aroma."],
+            [30, "Pull or pour the espresso with a steady hand."],
+            [45, "Add milk slowly and watch the layers form."],
+            [60, "Give it one final stir. Your hot coffee is ready!"]
+          ];
+
+    const ritual = document.getElementById("ritual");
+    ritual.style.display = "block";
+    ritualSeconds = 0;
+    document.getElementById("ritualTimer").textContent = "00:00";
+    document.getElementById("ritualStage").textContent =
+        `${resolvedTemperature === "cold" ? "❄️" : "🔥"} ${resolvedTemperature} brew ritual`;
+    document.getElementById("ritualProgressBar").style.width = "100%";
+
+    ritualInterval = setInterval(() => {
+        ritualSeconds++;
+        const minutes = Math.floor(ritualSeconds / 60);
+        const seconds = ritualSeconds % 60;
+        document.getElementById("ritualTimer").textContent =
+            `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+        const stage = stages.find(([second]) => ritualSeconds <= second);
+        if (stage) {
+            document.getElementById("ritualStage").textContent = stage[1];
+        }
+
+        const remaining = Math.max(0, 60 - ritualSeconds);
+        document.getElementById("ritualProgressBar").style.width =
+            `${(remaining / 60) * 100}%`;
+
+        if (ritualSeconds >= 60) {
+            stopBrewRitual();
+            document.getElementById("ritualStage").textContent =
+                "☕ Ritual complete. Enjoy your Bengaluru brew!";
+        }
+    }, 1000);
+}
+
+function stopBrewRitual() {
+    if (ritualInterval) {
+        clearInterval(ritualInterval);
+        ritualInterval = null;
+    }
+}
+
+showHistory();
+</script>
+
+</body>
+</html>
