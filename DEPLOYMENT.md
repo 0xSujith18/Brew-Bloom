@@ -12,7 +12,7 @@ browser does not need cross-origin access.
    Provide `GROQ_API_KEY` when prompted. Keep it in Render's secret environment
    variables; never commit it or put it in Netlify.
 3. Confirm the API's Render URL is
-   `https://brew-and-bloom-api.onrender.com`. If Render assigns another URL,
+   `https://brew-bloom-kgzk.onrender.com`. If Render assigns another URL,
    update the proxy destination in `netlify.toml` to that URL and push the
    change.
 4. In Netlify, import the same repository. `netlify.toml` sets the publish

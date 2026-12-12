@@ -3,7 +3,7 @@ publish = "src/main/resources/static"
 
 [[redirects]]
 from = "/coffee"
-to = "https://brew-and-bloom-api.onrender.com/coffee"
+to = "https://brew-bloom-kgzk.onrender.com/coffee"
 status = 200
 force = true
 
