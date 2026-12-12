@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: brew-and-bloom-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false

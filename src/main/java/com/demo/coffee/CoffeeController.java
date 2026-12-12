@@ -1,12 +1,27 @@
 package com.demo.coffee;
 
+import java.util.Locale;
+import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/coffee")
 public class CoffeeController {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(CoffeeController.class);
+    private static final Set<String> MOODS =
+            Set.of("sleepy", "happy", "stressed", "bored", "energetic", "focused");
+    private static final Set<String> TEMPERATURES = Set.of("any", "hot", "cold");
+    private static final Set<String> STRENGTHS = Set.of("light", "medium", "strong");
+    private static final Set<String> MILK_OPTIONS = Set.of("regular", "oat", "almond", "none");
+    private static final Set<String> TASTES = Set.of("balanced", "sweet", "chocolatey", "bright");
 
     private final ChatClient chatClient;
     private final boolean aiConfigured;
@@ -24,11 +39,11 @@ public class CoffeeController {
             @RequestParam(defaultValue = "medium") String strength,
             @RequestParam(defaultValue = "regular") String milk,
             @RequestParam(defaultValue = "balanced") String taste) {
-        mood = normalize(mood, "sleepy");
-        temperature = normalize(temperature, "any");
-        strength = normalize(strength, "medium");
-        milk = normalize(milk, "regular");
-        taste = normalize(taste, "balanced");
+        mood = normalize(mood, "sleepy", MOODS);
+        temperature = normalize(temperature, "any", TEMPERATURES);
+        strength = normalize(strength, "medium", STRENGTHS);
+        milk = normalize(milk, "regular", MILK_OPTIONS);
+        taste = normalize(taste, "balanced", TASTES);
 
         if (!aiConfigured) {
             return fallbackRecommendation(mood, temperature, strength, milk, taste);
@@ -37,7 +52,7 @@ public class CoffeeController {
         try {
             return chatClient.prompt()
                     .system("""
-                        You are Coffee Barista, a funny and creative Bengaluru coffee expert.
+                        You are Brew & Bloom, a funny and creative Bengaluru coffee expert.
                         Recommend one unique coffee based on mood, temperature, strength, and milk.
                         Also match this taste profile: %s.
                         Include a creative name, ingredients, mood match, and preparation instructions.
@@ -51,13 +66,21 @@ public class CoffeeController {
                         """.formatted(mood, temperature, strength, milk))
                     .call()
                     .content();
-        } catch (Exception exception) {
+        } catch (RestClientException exception) {
+            LOGGER.warn("AI coffee recommendation failed; serving local fallback ({})",
+                    exception.getClass().getSimpleName());
             return fallbackRecommendation(mood, temperature, strength, milk, taste);
         }
     }
 
-    private String normalize(String value, String defaultValue) {
-        return value == null || value.isBlank() ? defaultValue : value.trim().toLowerCase();
+    private String normalize(String value, String defaultValue, Set<String> allowedValues) {
+        String normalized = value == null || value.isBlank()
+                ? defaultValue
+                : value.trim().toLowerCase(Locale.ROOT);
+        if (!allowedValues.contains(normalized)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid coffee preference");
+        }
+        return normalized;
     }
 
     private String fallbackRecommendation(String mood, String temperature,

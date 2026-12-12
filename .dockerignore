@@ -1,0 +1,14 @@
+.git
+.github
+.vscode
+.idea
+target
+*.iml
+.env
+.env.*
+*.env
+secrets
+*.key
+*.pem
+*.p12
+*.jks
